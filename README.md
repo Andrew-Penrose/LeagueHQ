@@ -29,6 +29,6 @@ The local PostgreSQL is accessible at:
 
 ## Data Persistence
 
-Database data is stored in a Docker-managed name volume ans persists when the container is stopped or recreated using the same volume.
+Database data is stored in a Docker-managed name volume and persists when the container is stopped or recreated using the same volume.
 
 **Warning:** Running docker compose down -v also removes the Compose-managed database volume and deletes its stored data. Use this command only when intentionally resetting the local database.
