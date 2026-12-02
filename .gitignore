@@ -5,6 +5,7 @@
 # IDE and operating system files
 .vs/
 .DS_Store
+.env
 
 # VS Code workspace settings
 .vscode/settings.json
