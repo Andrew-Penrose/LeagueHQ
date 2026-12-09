@@ -1,4 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
 using LeagueHQ.Api.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,7 +26,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "The LeagueHQ database connection string is not configured.");
 }
 
-builder.Services.AddDbContext<LeagueHQDbContext> (options =>
+builder.Services.AddDbContext<LeagueHQDbContext>(options =>
 {
     options.UseNpgsql(connectionString);
 });
