@@ -1,3 +1,6 @@
+using System.Security.Cryptography.X509Certificates;
+using LeagueHQ.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +17,21 @@ builder.Services.AddCors(options =>
                 .AllowAnyMethod();
     });
 });
+
+var connectionString =
+    builder.Configuration.GetConnectionString("LeagueHQ");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "The LeagueHQ database connection string is not configured.");
+}
+
+builder.Services.AddDbContext<LeagueHQDbContext> (options =>
+{
+    options.UseNpgsql(connectionString);
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -32,6 +50,21 @@ app.MapGet("/api/health", () =>
         Status = "Healthy",
         Application = "LeagueHQ"
     });
+});
+
+app.MapGet("/api/health/ready", async (LeagueHQDbContext db) =>
+{
+    if (await db.Database.CanConnectAsync())
+    {
+        return Results.Ok(new
+        {
+            Status = "Database Connection Ok"
+        });
+    }
+    else
+    {
+        return Results.StatusCode(503);
+    }
 });
 
 app.Run();
