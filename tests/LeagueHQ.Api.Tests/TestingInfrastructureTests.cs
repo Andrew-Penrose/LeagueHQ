@@ -3,7 +3,7 @@
 public class TestingInfrastructureTests
 {
     [Fact]
-    public void xUnitTestRunner_ExecutesSuccessfully()
+    public void XUnitTestRunner_ExecutesSuccessfully()
     {
         Assert.True(true);
     }
